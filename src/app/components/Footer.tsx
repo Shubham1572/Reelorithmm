@@ -8,8 +8,8 @@ export function Footer() {
 
   return (
     <footer className="relative bg-secondary-dark border-t border-teal-accent/20">
-      <div className="max-w-7xl mx-auto py-16 px-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+      <div className="max-w-7xl mx-auto py-12 sm:py-16 px-4 sm:px-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 mb-8 sm:mb-12">
           {/* Column 1: Logo & Studio Description */}
           <div>
             <div className="flex items-center gap-3 mb-4">
@@ -130,19 +130,19 @@ export function Footer() {
                   rel="noopener noreferrer"
                   className="flex items-center gap-2 text-green-400 hover:text-green-300 transition-colors"
                 >
-                  <FaWhatsapp className="w-4 h-4" />
+                  <FaWhatsapp className="w-4 h-4 flex-shrink-0" />
                   <span>WhatsApp Direct Chat</span>
                 </a>
               </li>
               <li>
-                <a href={`mailto:${CONTACT.email}`} className="flex items-center gap-2 hover:text-gold-accent transition-colors">
-                  <Mail className="w-4 h-4 text-gold-accent" />
-                  <span>{CONTACT.email}</span>
+                <a href={`mailto:${CONTACT.email}`} className="flex items-center gap-2 hover:text-gold-accent transition-colors min-w-0">
+                  <Mail className="w-4 h-4 text-gold-accent flex-shrink-0" />
+                  <span className="break-all sm:break-normal">{CONTACT.email}</span>
                 </a>
               </li>
               <li>
                 <a href={`tel:${CONTACT.phone.replace(/\s+/g, "")}`} className="flex items-center gap-2 hover:text-gold-accent transition-colors">
-                  <Phone className="w-4 h-4 text-gold-accent" />
+                  <Phone className="w-4 h-4 text-gold-accent flex-shrink-0" />
                   <span>{CONTACT.phone}</span>
                 </a>
               </li>

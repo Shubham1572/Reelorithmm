@@ -44,10 +44,10 @@ export function ServicesSection() {
   const isInView = useInView(ref, { once: true, amount: 0.2 });
 
   return (
-    <section ref={ref} className="relative bg-primary-dark py-24 px-6" id="services">
+    <section ref={ref} className="relative bg-primary-dark py-16 sm:py-24 px-4 sm:px-6 overflow-hidden" id="services">
       {/* Background elements */}
-      <div className="absolute top-1/2 left-0 w-[400px] h-[400px] bg-teal-accent/10 rounded-full blur-[150px]" />
-      <div className="absolute bottom-0 right-0 w-[400px] h-[400px] bg-gold-accent/10 rounded-full blur-[150px]" />
+      <div className="absolute top-1/2 left-0 w-[260px] sm:w-[400px] h-[260px] sm:h-[400px] bg-teal-accent/10 rounded-full blur-[120px] sm:blur-[150px] pointer-events-none" />
+      <div className="absolute bottom-0 right-0 w-[260px] sm:w-[400px] h-[260px] sm:h-[400px] bg-gold-accent/10 rounded-full blur-[120px] sm:blur-[150px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Header */}
@@ -55,10 +55,10 @@ export function ServicesSection() {
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
-          className="text-center mb-16"
+          className="text-center mb-10 sm:mb-16"
         >
           <h2
-            className="text-5xl md:text-6xl text-cream mb-4"
+            className="text-3xl sm:text-5xl md:text-6xl text-cream mb-3 sm:mb-4"
             style={{ fontFamily: "'Playfair Display', serif" }}
           >
             What I{" "}
@@ -67,7 +67,7 @@ export function ServicesSection() {
             </span>
           </h2>
           <p
-            className="text-xl text-cream/80"
+            className="text-base sm:text-xl text-cream/80"
             style={{ fontFamily: "'Poppins', sans-serif" }}
           >
             Premium videography services tailored to your vision
@@ -75,7 +75,7 @@ export function ServicesSection() {
         </motion.div>
 
         {/* Services Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-8 items-stretch">
           {services.map((service, index) => (
             <motion.div
               key={service.title}
@@ -85,7 +85,7 @@ export function ServicesSection() {
               className="group relative h-full"
             >
               {/* Card */}
-              <div className="relative h-full min-h-[280px] p-8 border border-teal-accent/20 rounded-2xl overflow-hidden transition-all duration-500 hover:border-gold-accent/50 hover:shadow-[0_0_40px_rgba(205,179,128,0.15)] flex flex-col">
+              <div className="relative h-full min-h-[220px] sm:min-h-[280px] p-6 sm:p-8 border border-teal-accent/20 rounded-2xl overflow-hidden transition-all duration-500 hover:border-gold-accent/50 hover:shadow-[0_0_40px_rgba(205,179,128,0.15)] flex flex-col">
                 {/* Background media */}
                 <ServiceBackground
                   background={service.background}
@@ -103,19 +103,19 @@ export function ServicesSection() {
                 {/* Content */}
                 <div className="relative z-10 flex flex-col h-full">
                   {/* Icon */}
-                  <div className="w-16 h-16 mb-6 rounded-xl bg-gradient-to-br from-teal-accent/30 to-gold-accent/30 backdrop-blur-sm flex items-center justify-center group-hover:scale-110 transition-transform duration-500 flex-shrink-0">
-                    <service.icon className="w-8 h-8 text-gold-accent" />
+                  <div className="w-13 h-13 sm:w-16 sm:h-16 mb-5 sm:mb-6 rounded-xl bg-gradient-to-br from-teal-accent/30 to-gold-accent/30 backdrop-blur-sm flex items-center justify-center group-hover:scale-110 transition-transform duration-500 flex-shrink-0">
+                    <service.icon className="w-6 h-6 sm:w-8 sm:h-8 text-gold-accent" />
                   </div>
 
                   {/* Text */}
                   <h3
-                    className="text-2xl text-cream mb-3 group-hover:text-gold-accent transition-colors duration-300"
+                    className="text-xl sm:text-2xl text-cream mb-2.5 sm:mb-3 group-hover:text-gold-accent transition-colors duration-300"
                     style={{ fontFamily: "'Playfair Display', serif" }}
                   >
                     {service.title}
                   </h3>
                   <p
-                    className="text-cream/90 leading-relaxed flex-grow"
+                    className="text-sm sm:text-base text-cream/90 leading-relaxed flex-grow"
                     style={{ fontFamily: "'Poppins', sans-serif" }}
                   >
                     {service.description}

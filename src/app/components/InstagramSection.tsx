@@ -98,7 +98,7 @@ export function InstagramSection({ reels }: InstagramSectionProps) {
     <section
       id="instagram"
       ref={ref}
-      className="relative bg-secondary-dark py-24 px-6 overflow-hidden"
+      className="relative bg-secondary-dark py-16 sm:py-24 px-4 sm:px-6 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto">
         {/* Header */}
@@ -106,12 +106,12 @@ export function InstagramSection({ reels }: InstagramSectionProps) {
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
-          className="text-center mb-12"
+          className="text-center mb-8 sm:mb-12"
         >
-          <div className="flex items-center justify-center gap-3 mb-4">
-            <Instagram className="w-10 h-10 text-gold-accent" />
+          <div className="flex items-center justify-center gap-2.5 sm:gap-3 mb-3 sm:mb-4">
+            <Instagram className="w-8 h-8 sm:w-10 sm:h-10 text-gold-accent flex-shrink-0" />
             <h2
-              className="text-5xl md:text-6xl text-cream"
+              className="text-3xl sm:text-5xl md:text-6xl text-cream"
               style={{ fontFamily: "'Playfair Display', serif" }}
             >
               Latest{" "}
@@ -121,7 +121,7 @@ export function InstagramSection({ reels }: InstagramSectionProps) {
             </h2>
           </div>
           <p
-            className="text-xl text-cream/80"
+            className="text-base sm:text-xl text-cream/80"
             style={{ fontFamily: "'Poppins', sans-serif" }}
           >
             Follow me on Instagram for daily content
@@ -135,7 +135,7 @@ export function InstagramSection({ reels }: InstagramSectionProps) {
           transition={{ duration: 0.8, delay: 0.2 }}
           className="relative"
         >
-          <div className="flex gap-6 overflow-x-auto pb-8 scrollbar-hide">
+          <div className="flex gap-4 sm:gap-6 overflow-x-auto snap-x snap-mandatory pb-6 sm:pb-8 scrollbar-hide">
             {reels.map((reel, index) => (
               <motion.a
                 key={reel.id}
@@ -145,7 +145,7 @@ export function InstagramSection({ reels }: InstagramSectionProps) {
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={isInView ? { opacity: 1, scale: 1 } : {}}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="group relative flex-shrink-0 w-[280px] cursor-pointer block focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-accent focus-visible:ring-offset-2 focus-visible:ring-offset-secondary-dark rounded-2xl"
+                className="group relative flex-shrink-0 snap-start w-[220px] sm:w-[260px] md:w-[280px] cursor-pointer block focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-accent focus-visible:ring-offset-2 focus-visible:ring-offset-secondary-dark rounded-2xl"
                 aria-label={`View ${reel.title} on Instagram`}
               >
                 {/* Reel card - Instagram style */}
@@ -201,8 +201,8 @@ export function InstagramSection({ reels }: InstagramSectionProps) {
           </div>
 
           {/* Gradient fade on edges */}
-          <div className="absolute top-0 left-0 bottom-0 w-20 bg-gradient-to-r from-secondary-dark to-transparent pointer-events-none" />
-          <div className="absolute top-0 right-0 bottom-0 w-20 bg-gradient-to-l from-secondary-dark to-transparent pointer-events-none" />
+          <div className="absolute top-0 left-0 bottom-0 w-6 sm:w-16 md:w-20 bg-gradient-to-r from-secondary-dark to-transparent pointer-events-none" />
+          <div className="absolute top-0 right-0 bottom-0 w-6 sm:w-16 md:w-20 bg-gradient-to-l from-secondary-dark to-transparent pointer-events-none" />
         </motion.div>
 
         {/* Follow button */}
@@ -210,13 +210,13 @@ export function InstagramSection({ reels }: InstagramSectionProps) {
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, delay: 0.4 }}
-          className="text-center mt-12"
+          className="text-center mt-8 sm:mt-12"
         >
           <a
             href={instagramProfileUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-teal-accent to-gold-accent text-primary-dark font-semibold rounded-full transition-all duration-300 hover:scale-105 hover:shadow-[0_0_30px_rgba(3,101,100,0.5)] focus:outline-none"
+            className="group inline-flex items-center gap-2.5 sm:gap-3 px-6 py-3.5 sm:px-8 sm:py-4 text-sm sm:text-base bg-gradient-to-r from-teal-accent to-gold-accent text-primary-dark font-semibold rounded-full transition-all duration-300 hover:scale-105 hover:shadow-[0_0_30px_rgba(3,101,100,0.5)] focus:outline-none"
             style={{ fontFamily: "'Poppins', sans-serif" }}
           >
             <Instagram className="w-5 h-5 group-hover:rotate-12 transition-transform duration-300" />

@@ -186,10 +186,10 @@ export function TestimonialsSection() {
   };
 
   return (
-    <section id="reviews" ref={sectionRef} className="relative bg-primary-dark py-24 px-6 overflow-hidden">
+    <section id="reviews" ref={sectionRef} className="relative bg-primary-dark py-16 sm:py-24 px-4 sm:px-6 overflow-hidden">
       {/* Ambient background blur */}
-      <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-teal-accent/10 rounded-full blur-[150px] pointer-events-none" />
-      <div className="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-gold-accent/10 rounded-full blur-[150px] pointer-events-none" />
+      <div className="absolute top-0 left-1/4 w-[280px] sm:w-[500px] h-[280px] sm:h-[500px] bg-teal-accent/10 rounded-full blur-[120px] sm:blur-[150px] pointer-events-none" />
+      <div className="absolute bottom-0 right-1/4 w-[280px] sm:w-[500px] h-[280px] sm:h-[500px] bg-gold-accent/10 rounded-full blur-[120px] sm:blur-[150px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Section Header */}
@@ -197,7 +197,7 @@ export function TestimonialsSection() {
           initial={{ opacity: 0, y: 25 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
-          className="text-center mb-10"
+          className="text-center mb-8 sm:mb-10"
         >
           <span
             className="text-xs uppercase tracking-widest text-gold-accent font-semibold mb-2 block"
@@ -206,7 +206,7 @@ export function TestimonialsSection() {
             Real Client Experiences
           </span>
           <h2
-            className="text-5xl md:text-6xl text-cream mb-4 font-semibold tracking-tight"
+            className="text-3xl sm:text-5xl md:text-6xl text-cream mb-3 sm:mb-4 font-semibold tracking-tight"
             style={{ fontFamily: "'Playfair Display', serif" }}
           >
             CLIENT{" "}
@@ -215,7 +215,7 @@ export function TestimonialsSection() {
             </span>
           </h2>
           <p
-            className="text-lg md:text-xl text-cream/80 max-w-2xl mx-auto"
+            className="text-base sm:text-lg md:text-xl text-cream/80 max-w-2xl mx-auto"
             style={{ fontFamily: "'Poppins', sans-serif" }}
           >
             What creators, brands, and couples say about working with Reelorithmm
@@ -227,10 +227,10 @@ export function TestimonialsSection() {
           initial={{ opacity: 0, y: 8, scale: 0.98 }}
           animate={isInView ? { opacity: 1, y: 0, scale: 1 } : {}}
           transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          className="max-w-6xl mx-auto mb-16 p-6 sm:p-8 bg-secondary-dark/70 backdrop-blur-xl border border-teal-accent/30 rounded-2xl shadow-2xl grid grid-cols-1 sm:grid-cols-3 gap-6 lg:gap-8 items-center text-center"
+          className="max-w-6xl mx-auto mb-10 sm:mb-16 p-5 sm:p-8 bg-secondary-dark/70 backdrop-blur-xl border border-teal-accent/30 rounded-2xl shadow-2xl grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-6 lg:gap-8 items-center text-center"
         >
           {/* Metric 1: Average Rating */}
-          <div className="flex items-center gap-3.5 justify-center sm:justify-start">
+          <div className="flex items-center gap-3.5 justify-center sm:justify-start pb-4 sm:pb-0 border-b sm:border-b-0 border-teal-accent/20">
             <Star className="w-8 h-8 fill-gold-accent text-gold-accent flex-shrink-0" />
             <div>
               <div className="text-cream text-2xl md:text-3xl font-bold whitespace-nowrap" style={{ fontFamily: "'Playfair Display', serif" }}>
@@ -250,7 +250,7 @@ export function TestimonialsSection() {
           </div>
 
           {/* Metric 2: Total Reviews */}
-          <div className="flex items-center gap-3.5 justify-center sm:justify-start sm:border-l sm:border-teal-accent/20 sm:pl-6 lg:pl-10">
+          <div className="flex items-center gap-3.5 justify-center sm:justify-start pb-4 sm:pb-0 border-b sm:border-b-0 sm:border-l border-teal-accent/20 sm:pl-6 lg:pl-10">
             <Users className="w-7 h-7 text-teal-accent flex-shrink-0" />
             <div>
               <div className="text-cream text-2xl md:text-3xl font-bold whitespace-nowrap" style={{ fontFamily: "'Playfair Display', serif" }}>
@@ -321,9 +321,9 @@ export function TestimonialsSection() {
                 <button
                   onClick={() => scrollByAmount("left")}
                   aria-label="Previous reviews"
-                  className="absolute -left-4 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-secondary-dark border border-teal-accent/40 text-gold-accent shadow-2xl flex items-center justify-center transition-all duration-300 hover:scale-105 hover:border-gold-accent focus:outline-none"
+                  className="absolute left-1 sm:-left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-secondary-dark/95 border border-teal-accent/40 text-gold-accent shadow-2xl flex items-center justify-center transition-all duration-300 hover:scale-105 hover:border-gold-accent focus:outline-none"
                 >
-                  <ChevronLeft className="w-6 h-6" />
+                  <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
                 </button>
               )}
 
@@ -332,9 +332,9 @@ export function TestimonialsSection() {
                 <button
                   onClick={() => scrollByAmount("right")}
                   aria-label="Next reviews"
-                  className="absolute -right-4 top-1/2 -translate-y-1/2 z-20 w-12 h-12 rounded-full bg-secondary-dark border border-teal-accent/40 text-gold-accent shadow-2xl flex items-center justify-center transition-all duration-300 hover:scale-105 hover:border-gold-accent focus:outline-none"
+                  className="absolute right-1 sm:-right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-secondary-dark/95 border border-teal-accent/40 text-gold-accent shadow-2xl flex items-center justify-center transition-all duration-300 hover:scale-105 hover:border-gold-accent focus:outline-none"
                 >
-                  <ChevronRight className="w-6 h-6" />
+                  <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
                 </button>
               )}
 
@@ -363,9 +363,9 @@ export function TestimonialsSection() {
                   return (
                     <div
                       key={`${testimonial.id}-${index}`}
-                      className="w-[85vw] sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] flex-shrink-0 snap-start flex flex-col"
+                      className="w-[88%] sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] flex-shrink-0 snap-start flex flex-col"
                     >
-                      <div className="relative w-full h-full p-7 bg-secondary-dark/50 backdrop-blur-md border border-teal-accent/30 rounded-2xl overflow-hidden transition-all duration-500 hover:border-gold-accent/50 hover:shadow-[0_0_30px_rgba(205,179,128,0.15)] hover:-translate-y-1 flex flex-col justify-between min-h-[290px]">
+                      <div className="relative w-full h-full p-5 sm:p-7 bg-secondary-dark/50 backdrop-blur-md border border-teal-accent/30 rounded-2xl overflow-hidden transition-all duration-500 hover:border-gold-accent/50 hover:shadow-[0_0_30px_rgba(205,179,128,0.15)] hover:-translate-y-1 flex flex-col justify-between min-h-[250px] sm:min-h-[290px]">
                         <Quote className="absolute top-6 right-6 w-10 h-10 text-teal-accent/20 pointer-events-none" />
 
                         <div>
@@ -467,7 +467,7 @@ export function TestimonialsSection() {
           onClick={() => setSelectedReviewForModal(null)}
         >
           <div
-            className="relative w-full max-w-lg bg-secondary-dark border border-teal-accent/30 rounded-2xl p-6 sm:p-8 shadow-2xl"
+            className="relative w-full max-w-lg max-h-[90svh] overflow-y-auto bg-secondary-dark border border-teal-accent/30 rounded-2xl p-5 sm:p-8 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <button

@@ -28,20 +28,20 @@ export function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? "bg-primary-dark/85 backdrop-blur-md border-b border-teal-accent/20 py-3 shadow-lg"
-          : "bg-transparent py-5"
+          ? "bg-primary-dark/90 backdrop-blur-md border-b border-teal-accent/20 py-3 shadow-lg"
+          : "bg-transparent py-4 sm:py-5"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-12 items-center justify-between">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between md:grid md:grid-cols-12">
         {/* Brand Logo (Left 3 cols on desktop) */}
-        <div className="md:col-span-3 flex items-center justify-start">
+        <div className="md:col-span-3 flex items-center justify-start min-w-0">
           <a
             href="#"
-            className="flex items-center gap-3 text-2xl md:text-3xl tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-gold-accent via-cream to-gold-accent font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-accent rounded-lg"
+            className="flex items-center gap-2 sm:gap-3 text-xl sm:text-2xl md:text-3xl tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-gold-accent via-cream to-gold-accent font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-accent rounded-lg whitespace-nowrap"
             style={{ fontFamily: "'Playfair Display', serif" }}
             aria-label="Reelorithmm Homepage"
           >
-            <img src={logoSvg} alt="Reelorithmm Logo" className="w-8 h-8 inline-block" />
+            <img src={logoSvg} alt="Reelorithmm Logo" className="w-7 h-7 sm:w-8 sm:h-8 inline-block flex-shrink-0" />
             <span>Reelorithmm</span>
           </a>
         </div>
@@ -90,7 +90,7 @@ export function Navbar() {
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-primary-dark/95 backdrop-blur-xl border-b border-teal-accent/20 px-6 py-6 transition-all">
+        <div className="md:hidden bg-primary-dark/95 backdrop-blur-xl border-b border-teal-accent/20 px-4 sm:px-6 py-5 max-h-[calc(100svh-64px)] overflow-y-auto transition-all">
           <nav className="flex flex-col gap-4" aria-label="Mobile Navigation">
             {navLinks.map((link) => (
               <a

@@ -32,7 +32,14 @@
     @apply border-border outline-ring/50;
   }
 
+  html {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
   body {
     @apply bg-background text-foreground;
+    max-width: 100%;
+    overflow-x: clip;
   }
 }

@@ -109,10 +109,10 @@ export function ContactSection() {
     <section
       id="contact"
       ref={ref}
-      className="relative bg-primary-dark py-24 px-6 overflow-hidden"
+      className="relative bg-primary-dark py-16 sm:py-24 px-4 sm:px-6 overflow-hidden"
     >
       {/* Ambient background glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-teal-accent/10 rounded-full blur-[150px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] sm:w-[600px] h-[300px] sm:h-[600px] bg-teal-accent/10 rounded-full blur-[120px] sm:blur-[150px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Header */}
@@ -120,10 +120,10 @@ export function ContactSection() {
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
-          className="text-center mb-16"
+          className="text-center mb-10 sm:mb-16"
         >
           <h2
-            className="text-5xl md:text-6xl text-cream mb-4"
+            className="text-3xl sm:text-5xl md:text-6xl text-cream mb-3 sm:mb-4 leading-tight"
             style={{ fontFamily: "'Playfair Display', serif" }}
           >
             Let's Create
@@ -133,20 +133,20 @@ export function ContactSection() {
             </span>
           </h2>
           <p
-            className="text-xl text-cream/80"
+            className="text-base sm:text-xl text-cream/80"
             style={{ fontFamily: "'Poppins', sans-serif" }}
           >
             Get in touch to discuss your project and creative vision
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-12 gap-12 items-start">
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Contact Form Card (7 Cols) */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="lg:col-span-7 bg-secondary-dark/50 backdrop-blur-md border border-teal-accent/30 rounded-2xl p-8 md:p-10 shadow-2xl"
+            className="lg:col-span-7 bg-secondary-dark/50 backdrop-blur-md border border-teal-accent/30 rounded-2xl p-5 sm:p-8 md:p-10 shadow-2xl"
           >
             <h3
               className="text-2xl text-cream mb-6 font-semibold"
@@ -309,9 +309,9 @@ export function ContactSection() {
             className="lg:col-span-5 space-y-8"
           >
             {/* Dedicated WhatsApp Inquiry Card */}
-            <div className="p-8 bg-gradient-to-br from-teal-accent/25 via-secondary-dark/60 to-gold-accent/20 backdrop-blur-md border border-teal-accent/40 rounded-2xl shadow-xl">
+            <div className="p-5 sm:p-8 bg-gradient-to-br from-teal-accent/25 via-secondary-dark/60 to-gold-accent/20 backdrop-blur-md border border-teal-accent/40 rounded-2xl shadow-xl">
               <h3
-                className="text-2xl text-cream mb-2 font-semibold"
+                className="text-xl sm:text-2xl text-cream mb-2 font-semibold leading-snug"
                 style={{ fontFamily: "'Playfair Display', serif" }}
               >
                 Have a project in mind? Let's talk about it on WhatsApp.
@@ -336,20 +336,20 @@ export function ContactSection() {
             </div>
 
             {/* Direct Contact Info Card */}
-            <div className="p-8 bg-secondary-dark/50 backdrop-blur-md border border-teal-accent/30 rounded-2xl space-y-6 shadow-xl">
+            <div className="p-5 sm:p-8 bg-secondary-dark/50 backdrop-blur-md border border-teal-accent/30 rounded-2xl space-y-5 sm:space-y-6 shadow-xl">
               <h3
-                className="text-2xl text-cream mb-4 font-semibold"
+                className="text-xl sm:text-2xl text-cream mb-4 font-semibold"
                 style={{ fontFamily: "'Playfair Display', serif" }}
               >
                 Studio Contact Details
               </h3>
 
               {/* Email */}
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-xl bg-teal-accent/20 flex items-center justify-center flex-shrink-0 border border-teal-accent/30">
+              <div className="flex items-start gap-3.5 sm:gap-4 min-w-0">
+                <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-teal-accent/20 flex items-center justify-center flex-shrink-0 border border-teal-accent/30">
                   <Mail className="w-5 h-5 text-gold-accent" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <h4
                     className="text-sm uppercase tracking-wider text-gold-accent font-medium mb-1"
                     style={{ fontFamily: "'Poppins', sans-serif" }}
@@ -358,7 +358,7 @@ export function ContactSection() {
                   </h4>
                   <a
                     href={`mailto:${CONTACT.email}`}
-                    className="text-cream/90 hover:text-gold-accent transition-colors text-base"
+                    className="text-cream/90 hover:text-gold-accent transition-colors text-sm sm:text-base break-all sm:break-normal"
                     style={{ fontFamily: "'Poppins', sans-serif" }}
                   >
                     {CONTACT.email}
@@ -418,17 +418,17 @@ export function ContactSection() {
               >
                 Follow us
               </h3>
-              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
                 {/* Account 1: @reelorithm */}
                 <a
                   href={CONTACT.instagram.mainUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-2.5 px-5 py-2.5 bg-secondary-dark/60 border border-teal-accent/30 hover:border-gold-accent text-cream/90 hover:text-gold-accent rounded-xl transition-all duration-300 hover:scale-105 shadow-md"
+                  className="group inline-flex items-center justify-center sm:justify-start gap-2.5 px-5 py-2.5 bg-secondary-dark/60 border border-teal-accent/30 hover:border-gold-accent text-cream/90 hover:text-gold-accent rounded-xl transition-all duration-300 hover:scale-105 shadow-md"
                   style={{ fontFamily: "'Poppins', sans-serif" }}
                 >
-                  <Instagram className="w-5 h-5 text-gold-accent group-hover:rotate-12 transition-transform duration-300" />
-                  <span className="text-base font-medium tracking-wide">
+                  <Instagram className="w-5 h-5 text-gold-accent group-hover:rotate-12 transition-transform duration-300 flex-shrink-0" />
+                  <span className="text-sm sm:text-base font-medium tracking-wide">
                     {CONTACT.instagram.mainHandle}
                   </span>
                 </a>
@@ -438,11 +438,11 @@ export function ContactSection() {
                   href={CONTACT.instagram.clipsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-2.5 px-5 py-2.5 bg-secondary-dark/60 border border-teal-accent/30 hover:border-gold-accent text-cream/90 hover:text-gold-accent rounded-xl transition-all duration-300 hover:scale-105 shadow-md"
+                  className="group inline-flex items-center justify-center sm:justify-start gap-2.5 px-5 py-2.5 bg-secondary-dark/60 border border-teal-accent/30 hover:border-gold-accent text-cream/90 hover:text-gold-accent rounded-xl transition-all duration-300 hover:scale-105 shadow-md"
                   style={{ fontFamily: "'Poppins', sans-serif" }}
                 >
-                  <Instagram className="w-5 h-5 text-gold-accent group-hover:rotate-12 transition-transform duration-300" />
-                  <span className="text-base font-medium tracking-wide">
+                  <Instagram className="w-5 h-5 text-gold-accent group-hover:rotate-12 transition-transform duration-300 flex-shrink-0" />
+                  <span className="text-sm sm:text-base font-medium tracking-wide">
                     {CONTACT.instagram.clipsHandle}
                   </span>
                 </a>

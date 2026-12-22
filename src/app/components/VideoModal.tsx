@@ -57,7 +57,7 @@ export function VideoModal({ isOpen, onClose, video }: VideoModalProps) {
             animate={{ scale: 1, opacity: 1, y: 0 }}
             exit={{ scale: 0.96, opacity: 0, y: 10 }}
             transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="relative w-full max-w-3xl bg-secondary-dark/95 border border-teal-accent/40 rounded-2xl shadow-[0_0_50px_rgba(0,0,0,0.85)] backdrop-blur-xl p-5 sm:p-7 flex flex-col justify-between max-h-[90vh] overflow-hidden my-auto"
+            className="relative w-full max-w-3xl bg-secondary-dark/95 border border-teal-accent/40 rounded-2xl shadow-[0_0_50px_rgba(0,0,0,0.85)] backdrop-blur-xl p-4 sm:p-7 flex flex-col justify-between max-h-[90svh] overflow-y-auto my-auto"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Close Button at Top Right */}
@@ -115,7 +115,7 @@ export function VideoModal({ isOpen, onClose, video }: VideoModalProps) {
             </div>
 
             {/* 3. BOTTOM: Project Description */}
-            <div className="pt-3 border-t border-teal-accent/20 flex-shrink-0 flex items-center justify-between gap-4">
+            <div className="pt-3 border-t border-teal-accent/20 flex-shrink-0 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:gap-4">
               <div>
                 <p
                   className="text-cream/90 text-xs sm:text-sm leading-relaxed max-w-xl font-light line-clamp-2"

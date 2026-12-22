@@ -84,9 +84,9 @@ export function PortfolioSection({ videos }: PortfolioSectionProps) {
   const seeMoreConfig = portfolioCategoryLinks[selectedCategory];
 
   return (
-    <section id="portfolio" ref={ref} className="relative bg-secondary-dark py-24 px-6 overflow-hidden">
+    <section id="portfolio" ref={ref} className="relative bg-secondary-dark py-16 sm:py-24 px-4 sm:px-6 overflow-hidden">
       {/* Ambient Background Glow */}
-      <div className="absolute top-1/3 right-0 w-[500px] h-[500px] bg-teal-accent/15 rounded-full blur-[150px] pointer-events-none" />
+      <div className="absolute top-1/3 right-0 w-[300px] sm:w-[500px] h-[300px] sm:h-[500px] bg-teal-accent/15 rounded-full blur-[120px] sm:blur-[150px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Header */}
@@ -94,10 +94,10 @@ export function PortfolioSection({ videos }: PortfolioSectionProps) {
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8 }}
-          className="text-center mb-12"
+          className="text-center mb-8 sm:mb-12"
         >
           <h2
-            className="text-5xl md:text-6xl text-cream mb-4 font-semibold"
+            className="text-3xl sm:text-5xl md:text-6xl text-cream mb-3 sm:mb-4 font-semibold"
             style={{ fontFamily: "'Playfair Display', serif" }}
           >
             My Cinematic{" "}
@@ -106,7 +106,7 @@ export function PortfolioSection({ videos }: PortfolioSectionProps) {
             </span>
           </h2>
           <p
-            className="text-xl text-cream/80 italic"
+            className="text-base sm:text-xl text-cream/80 italic"
             style={{ fontFamily: "'Poppins', sans-serif" }}
           >
             Don't just watch — feel the story.
@@ -118,7 +118,7 @@ export function PortfolioSection({ videos }: PortfolioSectionProps) {
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="flex flex-wrap justify-center gap-3.5 mb-14"
+          className="flex flex-wrap justify-center gap-2 sm:gap-3.5 mb-10 sm:mb-14"
           role="tablist"
           aria-label="Portfolio categories"
         >
@@ -131,7 +131,7 @@ export function PortfolioSection({ videos }: PortfolioSectionProps) {
                 setSelectedCategory(category);
                 setSelectedVideo(null);
               }}
-              className={`px-6 py-3 rounded-full text-sm font-medium transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-accent ${
+              className={`px-4 py-2 sm:px-6 sm:py-3 rounded-full text-xs sm:text-sm font-medium transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-accent ${
                 selectedCategory === category
                   ? "bg-gradient-to-r from-teal-accent to-gold-accent text-primary-dark shadow-[0_0_20px_rgba(3,101,100,0.4)] scale-105"
                   : "bg-primary-dark text-cream/70 hover:text-cream border border-teal-accent/20 hover:border-gold-accent/50"
@@ -159,7 +159,7 @@ export function PortfolioSection({ videos }: PortfolioSectionProps) {
           )}
 
           {(filteredVideos.length > 0 || seeMoreConfig) && (
-            <Masonry columnsCount={columns} gutter="1.5rem">
+            <Masonry columnsCount={columns} gutter="1.25rem">
               {filteredVideos.map((video, index) => (
                 <motion.div
                   key={video.id}

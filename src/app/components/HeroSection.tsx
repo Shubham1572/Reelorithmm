@@ -15,7 +15,7 @@ export function HeroSection() {
   const easeCurve = [0.25, 0.1, 0.25, 1.0];
 
   return (
-    <section className="relative h-screen w-full overflow-hidden bg-primary-dark">
+    <section className="relative min-h-[100svh] w-full overflow-hidden bg-primary-dark flex flex-col">
       {/* Background Effect - Simulated gradient animation */}
       <div className="absolute inset-0 bg-primary-dark pointer-events-none">
         <div className="absolute inset-0 bg-gradient-to-br from-primary-dark via-secondary-dark/60 to-primary-dark opacity-95" />
@@ -30,7 +30,7 @@ export function HeroSection() {
         />
         {/* Subtle Ambient Golden Radial Light behind main heading */}
         <motion.div
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[350px] bg-gradient-to-r from-teal-accent/10 via-gold-accent/20 to-teal-accent/10 rounded-full blur-[120px] pointer-events-none"
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] sm:w-[600px] h-[250px] sm:h-[350px] bg-gradient-to-r from-teal-accent/10 via-gold-accent/20 to-teal-accent/10 rounded-full blur-[100px] sm:blur-[120px] pointer-events-none"
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: [0, 0.6, 0.4], scale: [0.8, 1.1, 1] }}
           transition={{
@@ -44,11 +44,11 @@ export function HeroSection() {
       </div>
 
       {/* Content */}
-      <div className="relative z-10 flex h-full flex-col items-center justify-center px-6 text-center">
-        <div className="max-w-5xl">
+      <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-4 sm:px-6 pt-24 pb-20 sm:py-24 text-center">
+        <div className="max-w-5xl w-full">
           {/* Main Title Heading */}
           <h1
-            className="mb-6 text-6xl md:text-7xl lg:text-8xl text-cream leading-tight"
+            className="mb-5 sm:mb-6 text-4xl sm:text-6xl md:text-7xl lg:text-8xl text-cream leading-[1.1] break-words"
             style={{ fontFamily: "'Playfair Display', serif" }}
           >
             {/* Step 1: Reelorithmm (0.2s - 0.8s) */}
@@ -103,7 +103,7 @@ export function HeroSection() {
 
           {/* Step 3: Categories Subtitle (1.4s - 2.0s) */}
           <motion.p
-            className="mb-4 text-xl md:text-2xl text-cream/85"
+            className="mb-3 sm:mb-4 text-sm sm:text-xl md:text-2xl text-cream/85 leading-relaxed"
             style={{ fontFamily: "'Poppins', sans-serif" }}
             initial={
               shouldReduceMotion
@@ -122,7 +122,7 @@ export function HeroSection() {
 
           {/* Step 4: Tagline (1.8s - 2.5s) */}
           <motion.p
-            className="mb-12 text-lg md:text-xl text-cream/60 italic"
+            className="mb-8 sm:mb-12 text-sm sm:text-lg md:text-xl text-cream/60 italic px-2"
             style={{ fontFamily: "'Poppins', sans-serif" }}
             initial={
               shouldReduceMotion
@@ -141,7 +141,7 @@ export function HeroSection() {
 
           {/* Step 5: Action Buttons (2.2s - 3.0s) */}
           <motion.div
-            className="flex flex-col sm:flex-row gap-6 justify-center items-center"
+            className="flex flex-col sm:flex-row gap-3.5 sm:gap-6 justify-center items-stretch sm:items-center max-w-xs sm:max-w-none mx-auto"
             initial={
               shouldReduceMotion
                 ? { opacity: 1, y: 0, scale: 1 }
@@ -156,7 +156,7 @@ export function HeroSection() {
           >
             <a
               href="#portfolio"
-              className="group relative px-8 py-4 bg-gradient-to-r from-teal-accent to-gold-accent text-primary-dark font-semibold rounded-full flex items-center justify-center gap-2 transition-all duration-300 hover:scale-105 hover:shadow-[0_0_30px_rgba(3,101,100,0.5)] focus:outline-none"
+              className="group relative w-full sm:w-auto px-7 sm:px-8 py-3.5 sm:py-4 bg-gradient-to-r from-teal-accent to-gold-accent text-primary-dark font-semibold text-sm sm:text-base rounded-full flex items-center justify-center gap-2 transition-all duration-300 hover:scale-105 hover:shadow-[0_0_30px_rgba(3,101,100,0.5)] focus:outline-none"
               style={{ fontFamily: "'Poppins', sans-serif" }}
             >
               <Play className="w-4 h-4 fill-primary-dark group-hover:scale-110 transition-transform duration-300" />
@@ -164,7 +164,7 @@ export function HeroSection() {
             </a>
             <a
               href="#contact"
-              className="px-8 py-4 border-2 border-gold-accent text-gold-accent rounded-full font-medium transition-all duration-300 hover:bg-gold-accent/10 hover:shadow-[0_0_20px_rgba(205,179,128,0.3)] focus:outline-none"
+              className="w-full sm:w-auto px-7 sm:px-8 py-3.5 sm:py-4 border-2 border-gold-accent text-gold-accent rounded-full font-medium text-sm sm:text-base text-center transition-all duration-300 hover:bg-gold-accent/10 hover:shadow-[0_0_20px_rgba(205,179,128,0.3)] focus:outline-none"
               style={{ fontFamily: "'Poppins', sans-serif" }}
             >
               Contact Studio
@@ -175,7 +175,7 @@ export function HeroSection() {
         {/* Scroll Indicator */}
         <motion.button
           onClick={scrollToNext}
-          className="absolute bottom-12 left-1/2 -translate-x-1/2 text-gold-accent cursor-pointer"
+          className="absolute bottom-5 sm:bottom-10 left-1/2 -translate-x-1/2 text-gold-accent cursor-pointer p-2"
           initial={{ opacity: 0 }}
           animate={{
             opacity: 1,

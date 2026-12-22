@@ -14,7 +14,7 @@ import { Analytics } from "@vercel/analytics/react";
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
+    <div className="min-h-screen bg-background text-foreground overflow-x-clip">
       {/* Global styles */}
       <style>{`
         html {
@@ -22,7 +22,6 @@ export default function App() {
         }
         body {
           font-family: 'Poppins', sans-serif;
-          overflow-x: hidden;
         }
       `}</style>
 

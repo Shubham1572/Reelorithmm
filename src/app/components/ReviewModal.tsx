@@ -177,7 +177,7 @@ export function ReviewModal({ isOpen, onClose, onReviewAdded }: ReviewModalProps
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.96, opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="relative w-full max-w-xl bg-secondary-dark/95 border border-teal-accent/30 rounded-2xl p-6 sm:p-7 shadow-2xl backdrop-blur-xl max-h-[92vh] flex flex-col justify-between overflow-hidden"
+            className="relative w-full max-w-xl bg-secondary-dark/95 border border-teal-accent/30 rounded-2xl p-5 sm:p-7 shadow-2xl backdrop-blur-xl max-h-[90svh] flex flex-col overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Close button */}
@@ -216,9 +216,9 @@ export function ReviewModal({ isOpen, onClose, onReviewAdded }: ReviewModalProps
                 </p>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-4 flex-1 flex flex-col justify-between overflow-hidden">
+              <form onSubmit={handleSubmit} className="space-y-4 flex-1 flex flex-col">
                 {/* 5-Star Interactive Rating Bar */}
-                <div className="flex items-center justify-between bg-primary-dark/60 px-5 py-3 rounded-xl border border-teal-accent/25">
+                <div className="flex flex-col sm:flex-row items-center justify-between gap-2 bg-primary-dark/60 px-3 sm:px-5 py-3 rounded-xl border border-teal-accent/25">
                   <span className="text-xs uppercase tracking-wider text-gold-accent font-semibold" style={{ fontFamily: "'Poppins', sans-serif" }}>
                     Your Rating *
                   </span>
@@ -258,7 +258,7 @@ export function ReviewModal({ isOpen, onClose, onReviewAdded }: ReviewModalProps
                       onChange={(e) => setName(e.target.value)}
                       required
                       placeholder="e.g. Rahul Sharma"
-                      className="w-full px-4 py-2.5 bg-primary-dark/60 border border-teal-accent/30 rounded-xl text-cream placeholder-cream/40 focus:outline-none focus:border-gold-accent text-sm"
+                      className="w-full px-4 py-2.5 bg-primary-dark/60 border border-teal-accent/30 rounded-xl text-cream placeholder-cream/40 focus:outline-none focus:border-gold-accent text-base sm:text-sm"
                       style={{ fontFamily: "'Poppins', sans-serif" }}
                     />
                   </div>
@@ -272,7 +272,7 @@ export function ReviewModal({ isOpen, onClose, onReviewAdded }: ReviewModalProps
                       value={occupation}
                       onChange={(e) => setOccupation(e.target.value)}
                       placeholder="e.g. Groom / Brand"
-                      className="w-full px-4 py-2.5 bg-primary-dark/60 border border-teal-accent/30 rounded-xl text-cream placeholder-cream/40 focus:outline-none focus:border-gold-accent text-sm"
+                      className="w-full px-4 py-2.5 bg-primary-dark/60 border border-teal-accent/30 rounded-xl text-cream placeholder-cream/40 focus:outline-none focus:border-gold-accent text-base sm:text-sm"
                       style={{ fontFamily: "'Poppins', sans-serif" }}
                     />
                   </div>
@@ -290,7 +290,7 @@ export function ReviewModal({ isOpen, onClose, onReviewAdded }: ReviewModalProps
                       onChange={(e) => setEmail(e.target.value)}
                       required
                       placeholder="name@example.com"
-                      className="w-full px-4 py-2.5 bg-primary-dark/60 border border-teal-accent/30 rounded-xl text-cream placeholder-cream/40 focus:outline-none focus:border-gold-accent text-sm"
+                      className="w-full px-4 py-2.5 bg-primary-dark/60 border border-teal-accent/30 rounded-xl text-cream placeholder-cream/40 focus:outline-none focus:border-gold-accent text-base sm:text-sm"
                       style={{ fontFamily: "'Poppins', sans-serif" }}
                     />
                   </div>
@@ -341,9 +341,9 @@ export function ReviewModal({ isOpen, onClose, onReviewAdded }: ReviewModalProps
                     value={review}
                     onChange={(e) => setReview(e.target.value.slice(0, MAX_REVIEW_LENGTH))}
                     required
-                    rows={3.5}
+                    rows={3}
                     placeholder="Tell us about your experience working with Reelorithmm…"
-                    className="w-full px-4 py-2.5 bg-primary-dark/60 border border-teal-accent/30 rounded-xl text-cream placeholder-cream/40 focus:outline-none focus:border-gold-accent text-sm resize-none"
+                    className="w-full px-4 py-2.5 bg-primary-dark/60 border border-teal-accent/30 rounded-xl text-cream placeholder-cream/40 focus:outline-none focus:border-gold-accent text-base sm:text-sm resize-none"
                     style={{ fontFamily: "'Poppins', sans-serif" }}
                   />
                 </div>
