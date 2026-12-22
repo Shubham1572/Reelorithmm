@@ -7,7 +7,7 @@ import { TestimonialsSection } from "./components/TestimonialsSection";
 import { InstagramSection } from "./components/InstagramSection";
 import { ContactSection } from "./components/ContactSection";
 import { Footer } from "./components/Footer";
-import portraitImg from "./Assets/Shubham Solanki 1.webp";
+import portraitImg from "./Assets/shubham1.webp";
 import { portfolioVideos } from "./data/portfolioData";
 import { instagramMedia } from "./data/instagramData";
 import { Analytics } from "@vercel/analytics/react";
