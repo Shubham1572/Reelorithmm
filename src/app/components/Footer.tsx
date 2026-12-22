@@ -152,13 +152,24 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href={CONTACT.instagram.main}
+                  href={CONTACT.instagram.mainUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-2 text-gold-accent hover:underline font-medium"
                 >
-                  <Instagram className="w-4 h-4" />
-                  <span>{CONTACT.instagram.handle}</span>
+                  <Instagram className="w-4 h-4 flex-shrink-0" />
+                  <span>{CONTACT.instagram.mainHandle}</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={CONTACT.instagram.clipsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 text-gold-accent hover:underline font-medium"
+                >
+                  <Instagram className="w-4 h-4 flex-shrink-0" />
+                  <span>{CONTACT.instagram.clipsHandle}</span>
                 </a>
               </li>
             </ul>

@@ -1,3 +1,7 @@
+import review1 from "../Assets/Review/1.webp";
+import review2 from "../Assets/Review/2.webp";
+import review3 from "../Assets/Review/3.webp";
+
 export interface ReviewItem {
   id: string | number;
   name: string;
@@ -28,6 +32,87 @@ export interface InquiryItem {
 }
 
 const INQUIRIES_STORAGE_KEY = "reelorithmm_inquiries_v1";
+
+/**
+ * Static baseline testimonials displayed immediately and merged with dynamic API reviews.
+ */
+export const STATIC_REVIEWS: ReviewItem[] = [
+  {
+    id: "static-1",
+    name: "Hasti Vora",
+    role: "Podcaster",
+    image: review1,
+    review:
+      "The podcast video quality is incredible! Professional editing, perfect lighting, and the final reels helped grow our audience significantly. Highly recommend for any content creator.",
+    rating: 5,
+    createdAt: "2025-01-01T00:00:00.000Z",
+    verified: true,
+  },
+  {
+    id: "static-2",
+    name: "Yagnadeepsinh Sarvaiya",
+    role: "Entrepreneur",
+    image: review2,
+    review:
+      "The quality and creativity exceeded all expectations. This videographer truly understands luxury branding and storytelling.",
+    rating: 5,
+    createdAt: "2025-01-02T00:00:00.000Z",
+    verified: true,
+  },
+  {
+    id: "static-3",
+    name: "Delight Photography",
+    role: "Studio & Photographer",
+    image: review3,
+    review:
+      "Outstanding collaboration! The video editing and color grading perfectly complemented our photography. The final product was breathtaking and our clients loved it. A true professional who understands visual storytelling.",
+    rating: 5,
+    createdAt: "2025-01-03T00:00:00.000Z",
+    verified: true,
+  },
+];
+
+function normalizeReviewKey(item: Pick<ReviewItem, "name" | "review">): string {
+  return `${item.name.trim().toLowerCase()}::${item.review.trim().toLowerCase().replace(/\s+/g, " ")}`;
+}
+
+/**
+ * Merges dynamic API reviews with static baseline reviews.
+ * - Dynamic reviews appear first (newest first).
+ * - Deduplicates matching reviews by normalized name + review text.
+ * - Preserves bundled static portrait images when matching DB records omit them.
+ */
+export function mergeReviews(
+  dynamicReviews: ReviewItem[],
+  staticReviews: ReviewItem[] = STATIC_REVIEWS
+): ReviewItem[] {
+  const staticImageMap = new Map<string, string | undefined>();
+  for (const s of staticReviews) {
+    staticImageMap.set(normalizeReviewKey(s), s.image);
+  }
+
+  const seen = new Set<string>();
+  const merged: ReviewItem[] = [];
+
+  for (const r of dynamicReviews) {
+    const key = normalizeReviewKey(r);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    merged.push({
+      ...r,
+      image: r.image || staticImageMap.get(key),
+    });
+  }
+
+  for (const s of staticReviews) {
+    const key = normalizeReviewKey(s);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    merged.push(s);
+  }
+
+  return merged;
+}
 
 export function calculateReviewStats(reviews: ReviewItem[]): ReviewStats {
   const total = reviews.length;
@@ -76,9 +161,10 @@ export async function fetchReviewsFromApi(): Promise<{ reviews: ReviewItem[]; st
     if (response.ok) {
       const data = await response.json();
       if (data.success && Array.isArray(data.reviews)) {
+        const merged = mergeReviews(data.reviews, STATIC_REVIEWS);
         return {
-          reviews: data.reviews,
-          stats: data.stats || calculateReviewStats(data.reviews),
+          reviews: merged,
+          stats: calculateReviewStats(merged),
         };
       }
     } else {
@@ -88,14 +174,10 @@ export async function fetchReviewsFromApi(): Promise<{ reviews: ReviewItem[]; st
     console.error("[Reviews] Network error fetching reviews from API:", e?.message || e);
   }
 
-  // If database is empty or initial connection has no reviews
+  // Fallback to static testimonials if database is unavailable or empty
   return {
-    reviews: [],
-    stats: {
-      totalReviews: 0,
-      averageRating: 0,
-      satisfactionPercentage: 0,
-    },
+    reviews: STATIC_REVIEWS,
+    stats: calculateReviewStats(STATIC_REVIEWS),
   };
 }
 

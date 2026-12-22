@@ -1,7 +1,13 @@
 import { motion, useInView } from "motion/react";
-import { useRef, useState, useEffect, useCallback } from "react";
+import { useRef, useState, useEffect, useCallback, useMemo } from "react";
 import { Star, ChevronLeft, ChevronRight, PlusCircle, Quote, X, Users, Check } from "lucide-react";
-import { fetchReviewsFromApi, ReviewItem, ReviewStats, calculateReviewStats } from "../data/reviewStore";
+import {
+  fetchReviewsFromApi,
+  mergeReviews,
+  STATIC_REVIEWS,
+  ReviewItem,
+  calculateReviewStats,
+} from "../data/reviewStore";
 import { ReviewModal } from "./ReviewModal";
 
 function MonogramAvatar({ name }: { name: string }) {
@@ -87,11 +93,12 @@ export function TestimonialsSection() {
   const isInView = useInView(sectionRef, { once: true, amount: 0.15 });
   const sliderRef = useRef<HTMLDivElement>(null);
 
-  const [reviews, setReviews] = useState<ReviewItem[]>([]);
-  const [stats, setStats] = useState<ReviewStats>({ totalReviews: 0, averageRating: 0, satisfactionPercentage: 0 });
-  const [loading, setLoading] = useState(true);
+  const [reviews, setReviews] = useState<ReviewItem[]>(STATIC_REVIEWS);
+  const [loading, setLoading] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedReviewForModal, setSelectedReviewForModal] = useState<ReviewItem | null>(null);
+
+  const stats = useMemo(() => calculateReviewStats(reviews), [reviews]);
 
   // Mouse Drag state
   const [isDragging, setIsDragging] = useState(false);
@@ -102,12 +109,10 @@ export function TestimonialsSection() {
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
 
-  // Fetch reviews from MongoDB API
+  // Fetch dynamic reviews from MongoDB API and merge with static baseline
   const loadReviews = useCallback(async () => {
-    setLoading(true);
     const data = await fetchReviewsFromApi();
     setReviews(data.reviews);
-    setStats(data.stats);
     setLoading(false);
   }, []);
 
@@ -175,14 +180,9 @@ export function TestimonialsSection() {
     }
   };
 
-  // Immediate state update upon review submission
-  const handleReviewAdded = (newReview: ReviewItem, updatedStats?: ReviewStats) => {
-    setReviews((prev) => [newReview, ...prev]);
-    if (updatedStats) {
-      setStats(updatedStats);
-    } else {
-      setStats((prev) => calculateReviewStats([newReview, ...reviews]));
-    }
+  // Immediate state update upon review submission (stats recompute automatically)
+  const handleReviewAdded = (newReview: ReviewItem) => {
+    setReviews((prev) => mergeReviews([newReview, ...prev], STATIC_REVIEWS));
   };
 
   return (

@@ -61,7 +61,7 @@ def process_images():
     assets_dir = os.path.join(base_dir, "src", "app", "Assets")
 
     images = [
-        ("Shubham Solanki.jpeg", "Shubham Solanki.webp"),
+        ("Shubham Solanki 1.png", "Shubham Solanki 1.webp"),
         ("Thumbnail/Thumbnail2.jpg", "Thumbnail/Thumbnail2.webp"),
         ("Review/1.png", "Review/1.webp"),
         ("Review/2.jpg", "Review/2.webp"),

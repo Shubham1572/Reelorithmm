@@ -119,13 +119,13 @@ export function AboutSection({ portraitUrl }: AboutSectionProps) {
               <div className="absolute -inset-1 bg-gradient-to-r from-teal-accent to-gold-accent rounded-2xl opacity-40 blur-xl group-hover:opacity-75 transition-opacity duration-500" />
 
               {/* Photo container */}
-              <div className="relative rounded-2xl overflow-hidden bg-primary-dark aspect-[4/5]">
+              <div className="relative rounded-2xl overflow-hidden bg-primary-dark aspect-[2/3]">
                 <img
                   src={portraitUrl}
                   alt="Shubham Solanki - Cinematographer & Director"
                   loading="lazy"
                   decoding="async"
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-primary-dark via-primary-dark/20 to-transparent" />
 
